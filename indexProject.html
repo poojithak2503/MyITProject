@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      body {
+        background-color: pink;
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+      }
+
+      h1,
+      h2,
+      h4 {
+        text-align: center;
+        margin: 20px 0;
+      }
+
+      h1 {
+        background-color: white;
+        padding: 10px;
+      }
+
+      /* Styled H2 like the project question */
+      h2 {
+        display: block;
+        text-align: center;
+        margin: 30px auto;
+        font-size: 22px;
+        font-weight: bold;
+        max-width: 700px;
+        color: #333;
+        line-height: 1.5;
+        background-color: #ffe4e1; /* light pink box */
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      table {
+        border: 3px solid blue;
+        text-align: center;
+        border-collapse: collapse;
+        margin: 20px auto;
+      }
+
+      th,
+      td {
+        border: 3px solid indianred;
+        padding: 10px;
+      }
+
+      img {
+        height: 200px;
+        width: 200px;
+        object-fit: cover;
+      }
+
+      /* Project buttons */
+      .project-btn {
+        background-color: #ff69b4; /* uniform pink color */
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: transform 0.3s, box-shadow 0.3s, filter 0.3s;
+        margin: 0 10px; /* spacing between buttons */
+      }
+
+      .project-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        filter: brightness(0.9);
+      }
+
+      a {
+        text-decoration: none;
+        color: blue;
+      }
+
+      p {
+        text-align: center;
+        line-height: 1.6;
+        max-width: 700px;
+        margin: 10px auto 20px auto;
+      }
+
+      ol {
+        max-width: 500px;
+        margin: 20px auto;
+        padding-left: 20px;
+      }
+
+      /* Hobby images spacing */
+      .hobbies img {
+        margin: 10px;
+      }
+
+      /* Question styling */
+      .project-question {
+        display: block; /* div takes full width */
+        text-align: center; /* centers text inside */
+        margin: 30px auto; /* centers div horizontally and vertical spacing */
+        font-size: 20px;
+        font-weight: bold;
+        max-width: 700px; /* limits width for readability */
+        color: #333;
+        line-height: 1.5;
+        background-color: #ffe4e1; /* light pink background */
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Question header h4 styling */
+      .project-question h4 {
+        margin-bottom: 10px;
+        font-size: 18px;
+        color: #d63384; /* darker pink */
+      }
+      table {
+        width: 20%;
+        margin: 20px auto;
+        border-collapse: collapse;
+        text-align: center;
+        border: 5px solid #f4edcd;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      td {
+        border: 3px solid #f9f7f3;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Kanuri Poojitha Website</h1>
+    <!-- Profile Image -->
+    <div style="text-align: center; margin-bottom: 20px">
+      <img
+        src="poojitha.jpeg"
+        height="500px"
+        width="500px"
+        alt="Poojitha Kanuri"
+      />
+    </div>
+    <!-- Introduction -->
+    <p>
+      I am Poojitha Kanuri, I'm from Hyderabad, India.<br />
+      I'm a student at
+      <a href="https://www.rivier.edu">Rivier University</a> and my major is
+      <a
+        href="https://www.rivier.edu/academics/all-programs/m-s-computer-science/"
+        >Computer Science</a
+      >.
+    </p>
+
+    <!-- Question about Tourism Website -->
+    <div class="project-question">
+      <h4>Question I asked ChatGPT for my website</h4>
+      I am sharing all the HTML and CSS files from my previous tourism website
+      project. Can you update the whole project for me? I want you to change the
+      background colors, improve the overall color theme, and make it look
+      nicer. Also, please add a simple navigation bar at the top of every page.
+      Do not change my structure too much, just make it look clean, modern, and
+      consistent across all pages.
+    </div>
+
+    <!-- Project, Paper, and PPT Buttons in one line with same color -->
+    <div style="text-align: center; margin: 20px 0">
+      <a href="project.html"
+        ><button class="project-btn">Project I and chatGPT made</button></a
+      >
+      <a href="../KanuriPaper.pdf" target="_blank"
+        ><button class="project-btn">My Paper</button></a
+      >
+      <a href="../KanuriSlides.pptx" target="_blank"
+        ><button class="project-btn">MY PPT</button></a
+      >
+    </div>
+    <h2>My Hobbies</h2>
+
+    <table class="hobbies">
+      <tr>
+        <td><img src="garden.avif" alt="Gardening" /></td>
+        <td><img src="painting.webp" alt="Painting" /></td>
+      </tr>
+      <tr>
+        <td><img src="running.avif" alt="Running" /></td>
+        <td><img src="eating.jpg" alt="Eating" /></td>
+      </tr>
+    </table>
+
+    <h2>Courses I Took</h2>
+
+    <table>
+      <tr>
+        <th>Sem</th>
+        <th>Course</th>
+        <th>Term</th>
+      </tr>
+      <tr>
+        <td>COMP 545</td>
+        <td>AI AND MACHINE LEARNING</td>
+        <td>Fall 2025</td>
+      </tr>
+      <tr>
+        <td>COMP 556</td>
+        <td>COMPUTER ARCHITECTURE</td>
+        <td>Fall 2025</td>
+      </tr>
+      <tr>
+        <td>COMP 612</td>
+        <td>INFORMATION TECHNOLOGY</td>
+        <td>Fall 2025</td>
+      </tr>
+      <tr>
+        <td>COMP 557</td>
+        <td>ALGORITHMS</td>
+        <td>Summer 2025</td>
+      </tr>
+      <tr>
+        <td>COMP 554</td>
+        <td>OPERATING SYSTEMS</td>
+        <td>SPRING 2025</td>
+      </tr>
+      <tr>
+        <td>COMP 585</td>
+        <td>JAVA PROGRAMMING</td>
+        <td>SPRING 2025</td>
+      </tr>
+      <tr>
+        <td>COMP 597</td>
+        <td>MULTI MEDIA AND WEBDEVELOPMENT</td>
+        <td>SPRING 2025</td>
+      </tr>
+      <tr>
+        <td>COMP 552</td>
+        <td>OBJECT ORIENTED DESIGN</td>
+        <td>Fall 2024</td>
+      </tr>
+      <tr>
+        <td>COMP 505</td>
+        <td>COMPUTER SCIENCE FUNDAMENTALS</td>
+        <td>Fall 2024</td>
+      </tr>
+      <tr>
+        <td>COMP 553</td>
+        <td>NETWORKING TECHNOLOGIES</td>
+        <td>Fall 2024</td>
+      </tr>
+    </table>
+
+    <h1>My Favorite Websites</h1>
+    <ol>
+      <li><a href="https:/www.netflix.com">Netflix</a></li>
+      <li><a href="https:/www.youtube.com">YouTube</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/URL">Wikipedia</a></li>
+      <li><a href="https:/www.amazon.com">Amazon</a></li>
+    </ol>
+  </body>
+</html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRAVEL & EXPLORE</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: #2c3e50;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 1.1rem;
+        }
+
+        nav a:hover {
+            color: #3498db;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-image: url("images/bg_2.jpg");
+            background-size: cover;
+            background-position: center;
+            height: 30vh; /* Reduced height to 30% of viewport */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin: 0;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin: 20px 0;
+        }
+
+          
+
+        .destinations {
+    padding: 50px 20px;
+    text-align: center;
+    background-color: #f9f9f9;
+    margin-top: 10px; /* Reduce the gap */
+}
+
+
+.one {
+    background-image: url("images/bg_2.jpg"); /* Replace with your image path */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    width: 100%;
+    min-height: 300px; /* Adjust height as needed */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    text-align: center;
+    padding-top:120px;
+}
+
+
+
+        .destinations h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+        }
+
+        .destination-card {
+            display: inline-block;
+            width: 30%;
+            margin: 1%;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .destination-card:hover {
+            transform: scale(1.05);
+        }
+
+        .destination-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .destination-card h3 {
+            font-size: 1.5rem;
+            margin: 15px 0;
+        }
+
+        .destination-card p {
+            padding: 0 15px 20px;
+            font-size: 1rem;
+            color: #666;
+        }
+
+        /* Travel Tips Section */
+        .travel-tips {
+            padding: 50px 20px;
+            background-color: #2c3e50; /* Dark background */
+            text-align: center;
+            color: white;
+        }
+
+        .travel-tips h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+        }
+
+        .tips-grid {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+
+        .tip {
+            width: 30%;
+            margin: 10px;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.1); /* Semi-transparent background */
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .tip:hover {
+            transform: scale(1.05);
+            background-color: rgba(255, 255, 255, 0.2); /* Lighten background on hover */
+        }
+
+        .tip h3 {
+            font-size: 1.5rem;
+            color: #f1c40f; /* Yellow color for headings */
+            margin-bottom: 10px;
+        }
+
+        .tip p {
+            font-size: 1rem;
+            color: #f1f1f1;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        footer a {
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .destination-card, .tip {
+                width: 100%;
+                margin: 10px 0;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+        }
+        @media (max-width: 768px) {
+            header h2 {
+                font-size: 2rem;
+            }
+
+            .quiz-container {
+                padding: 20px;
+            }
+
+            .quiz-container h3 {
+                font-size: 1.5rem;
+            }
+        }
+        button {
+        display: block;
+        margin: 10px auto;
+        padding: 12px 24px;
+        background-color: #3498db;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: background-color 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+        background-color: #2980b9;
+        transform: scale(1.05);
+    }
+    .profile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .profile img {
+            border-radius: 50%; /* Makes the image circular */
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border: 5px solid #2c3e50;
+        }
+
+        .profile h1 {
+            margin-top: 20px;
+            font-size: 2rem;
+            color: #2c3e50;
+        }
+
+        .bio {
+            max-width: 600px;
+            margin: 20px auto;
+            font-size: 1.2rem;
+            color: #555;
+        }
+    
+
+   
+    
+    </style>
+
+</head>
+<body>
+<nav>
+        <a href="indexProject.html">Home</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="about_us.html">about_us</a>
+        <a href="contact_me.html">Contact Me</a>
+    </nav>
+    
+	
+    <div class="profile">
+        <img src="images/picture.jpg" alt="Poojitha Kanuri">
+        <h1>Poojitha Kanuri</h1>
+        <p class="bio">
+            Welcome to my travel blog! I am passionate about exploring new places and sharing travel experiences with others. 
+            Join me as I take you through some of the most beautiful destinations in the world!
+        </p>
+    </div>
+    
+    <div class="one">
+        <header>
+        <h2 class="quiz-heading">Test Your Knowledge of Iconic Places</h2>
+        <img src="Images/quiz.png" alt="Quiz Icon" height="150px" width="150px" >
+        <button onClick="start()">Start Quiz</button>
+        <p id="res">Your answer will appear here</p>
+    </header>
+  
+
+   
+
+    <script>
+        // Quiz Data
+        const places = ["India", "United States", "France", "Australia", "Egypt", "China"];
+        const landmarks = ["Taj Mahal", "Statue of Liberty", "Eiffel Tower", "Sydney Opera House", "Pyramids", "Great Wall of China"];
+
+        // Quiz Function
+        function start() {
+    const i = Math.floor(Math.random() * places.length); // Random index
+    const user = prompt(`What is the iconic landmark of ${places[i]}?`, "");
+    const correct = landmarks[i];
+    const result = (user?.toLowerCase() === correct.toLowerCase()) 
+        ? `✅ Correct! The iconic landmark of ${places[i]} is ${correct}.` 
+        : `❌ Wrong! The iconic landmark of ${places[i]} is ${correct}.`;
+    document.getElementById("res").textContent = result;
+}
+
+    </script>
+
+            <section>
+                
+                    <img src="images/plane.jpg" alt="Plane" height="100px" width="100px">
+                    <h1>Your Adventure Awaits</h1>
+                    <div class="a">
+                        
+                        <a href="destinations.html"><button>Destinations</button></a>
+                        
+                       </div>
+            </section>
+
+       </div>     
+
+
+    <!-- Featured Destinations -->
+    <section class="destinations">
+        <h2>Featured Destinations</h2>
+        <div class="destination-card">
+            <img src="images/India/tajmahal2.jpg" alt="Taj Mahal">
+            <h3>India</h3>
+            <p>Explore the majestic Taj Mahal, a symbol of love and one of the Seven Wonders of the World.</p>
+        </div>
+        <div class="destination-card">
+            <img src="images/france/Eiffel_Tower.jpg" alt="Eiffel Tower">
+            <h3>France</h3>
+            <p>Visit the iconic Eiffel Tower and experience the charm of Paris.</p>
+        </div>
+        <div class="destination-card">
+            <img src="images/australia/GettyImage.jpg" alt="Sydney Opera House">
+            <h3>Australia</h3>
+            <p>Discover the stunning Sydney Opera House and the vibrant city of Sydney.</p>
+        </div>
+    </section>
+
+    <!-- Travel Tips Section -->
+    <section class="travel-tips">
+        <h2>Travel Tips</h2>
+        <div class="tips-grid">
+            <div class="tip">
+                <h3>Pack Light</h3>
+                <p>Carry only the essentials to make your journey more comfortable.</p>
+            </div>
+            <div class="tip">
+                <h3>Stay Hydrated</h3>
+                <p>Always keep a water bottle handy, especially during long trips.</p>
+            </div>
+            <div class="tip">
+                <h3>Learn Local Phrases</h3>
+                <p>Knowing a few phrases in the local language can enhance your experience.</p>
+            </div>
+        </div>
+        <diva class="a">
+            <a href="contact_me.html"><button>Contact</button></a>
+                        <a href="about_us.html"><button>about_us</button></a>
+        </div>
+        <footer>
+            <p>&copy; poojitha kanuri & ChatGPT,2025 Explore the World. All rights reserved.</p>
+            
+          </footer>
+    </section>
+
+   
+</body>
+</html>

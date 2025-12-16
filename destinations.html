@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore the World</title>
+    <style>
+        /* General styling */
+        body {
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-image: url("images/travel_bg.jpg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            text-align: center;
+            position: relative; /* Needed for absolute positioning of button */
+        }
+
+        /* Glassmorphism Container */
+        .container {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 650px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            margin-top: 50px;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: gold;
+        }
+
+        /* Subtitle styling */
+        p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color:black;
+            opacity: 0.9;
+        }
+
+        /* Dropdown styling */
+        select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            font-size: 18px;
+            background-color: white;
+            color: black;
+            font-weight: bold;
+            margin-bottom: 25px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        select:hover {
+            background-color: lightgray;
+        }
+
+        /* Button Styling */
+        button {
+            padding: 14px 28px;
+            background: linear-gradient(45deg, coral, lightgoldenrodyellow);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0px 5px 15px rgba(255, 140, 0, 0.3);
+        }
+
+        button:hover {
+            background: linear-gradient(45deg, lightgoldenrodyellow, coral);
+            transform: scale(1.1);
+            box-shadow: 0px 8px 20px rgba(255, 140, 0, 0.5);
+        }
+
+        /* Destination List Styling */
+        .destinations {
+            margin-top: 30px;
+            font-size: 20px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+        }
+
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Image Styling */
+        .destination-img {
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+            margin-top: 10px;
+        }
+
+        /* Position Back Button at Bottom Center (fixed) */
+        #backButton {
+            position: fixed;
+            bottom: 20px; /* Fixed at the bottom of the page */
+            left: 50%;
+            transform: translateX(-50%); /* Centers the button horizontally */
+            background-color: darkorange;
+            color: white;
+            padding: 15px 30px;
+            font-size: 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: none; /* Initially hidden */
+        }
+
+        #backButton:hover {
+            transform: scale(1.1);
+            box-shadow: 0px 8px 20px rgba(255, 140, 0, 0.5);
+        }
+        footer {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 20px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .footer-section {
+      width: 100%;
+      text-align: center;
+    }
+    /* Remove fixed positioning from backButton so it fits in the footer */
+    #backButton {
+      background-color: darkorange;
+      color: white;
+      padding: 15px 30px;
+      font-size: 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: none; /* Initially hidden */
+    }
+    #backButton:hover {
+      transform: scale(1.1);
+      box-shadow: 0px 8px 20px rgba(255, 140, 0, 0.5);
+    }
+    /* Home button in footer: remove top margin */
+    .footer a button {
+      margin-top: 0;
+    }
+    /* Footer text style */
+    .footer p {
+      font-size: 16px;
+      margin: 0;
+      color: #fff;
+    }
+    </style>
+</head>
+<body>
+<nav>
+        <a href="indexProject.html">Home</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="about_us.html">about_us</a>
+        <a href="contact_me.html">Contact Me</a>
+    </nav>
+
+    <div class="container">
+        <h1>Explore the World</h1>
+        <p>Discover the most amazing destinations across the globe.</p>
+
+        <!-- Country Selection Dropdown -->
+        <select id="countrySelect">
+            <option value="">-- Select a Country --</option>
+            <option value="india">India</option>
+            <option value="france">France</option>
+            <option value="italy">Italy</option>
+            <option value="japan">Japan</option>
+            <option value="australia">Australia</option>
+            <option value="usa">United States</option>
+            <option value="egypt">Egypt</option>
+        </select>
+
+        <button onclick="showDestinations()">Show Destinations</button>
+
+        <!-- Destination List -->
+        <div id="destinations" class="destinations"></div>
+    </div>
+
+    <!-- Back Button -->
+    <button id="backButton" onclick="goBack()">Back to Selection</button>
+
+    <script>
+        function showDestinations() {
+            var country = document.getElementById("countrySelect").value;
+            var destinationDiv = document.getElementById("destinations");
+            var backButton = document.getElementById("backButton");
+            var destinations = { 
+                india: {
+                    history: "India, a land of ancient civilizations and diverse cultures, is known for its profound spiritual traditions, historical monuments, and contributions to mathematics and science. The Indus Valley Civilization, one of the world's oldest urban civilizations, flourished here.",
+                    specialty: "India is famous for the Taj Mahal, its vibrant festivals like Diwali and Holi, yoga, Bollywood, and its rich culinary traditions, including spices and diverse regional cuisines.",
+                    places: [
+                        { name: "Taj Mahal", image: "images/india/tajmahal2.jpg", description: "The Taj Mahal, an ivory-white marble mausoleum, is one of the most iconic symbols of love and architecture in the world." },
+                        { name: "Varanasi Ghats", image: "images/india/vg.webp", description: "The Varanasi Ghats along the Ganges River are a spiritual hub and a place of pilgrimage, known for their ancient rituals and ceremonies." },
+                        { name: "Kerala Backwaters", image: "images/india/kerala.jpg", description: "The Kerala Backwaters are a network of serene canals, lakes, and rivers, offering a unique glimpse into rural Indian life." },
+                        { name: "Charminar", image: "images/india/charminar.webp", description: "The Charminar is one of Hyderabad's most iconic landmarks. This historical mosque, built in the 16th century, is known for its grand arches and four minarets. It's located in the heart of the old city and is surrounded by bustling markets like Laad Bazaar." },
+                        { name: "Amber Fort", image: "images/india/amber.jpg", description: "Amber Fort, a UNESCO World Heritage Site, is a magnificent hilltop fort made of red sandstone and marble. Located near Jaipur, Rajasthan, it blends Hindu and Mughal architecture and offers panoramic views of the surrounding area." },
+                        { name: "Baga Beach", image: "images/india/baga.jpg", description: "Goa's Baga Beach is one of the most popular beaches known for its lively atmosphere, water sports, and vibrant nightlife. It's a favorite spot for both tourists and locals to relax, swim, and enjoy beachside parties." },
+                        { name: "Qutub Minar", image: "images/india/qutub.webp", description: "Qutub Minar is the tallest brick minaret in the world, standing at 72 meters. It was built in the 12th century and is a masterpiece of Indo-Islamic Afghan architecture. It is a UNESCO World Heritage Site." },
+                    ]
+                },
+                
+                france: {
+                    history: "France, known for its rich history, art, and culture, is a European country celebrated for its contributions to art, philosophy, and science. The French Revolution was one of the most significant events in world history, shaping modern democracy.",
+                    specialty: "Home to world-renowned landmarks like the Eiffel Tower and Louvre Museum, France is famous for its wine, cheese, and fashion.",
+                    places: [
+                        { name: "Eiffel Tower", image: "images/france/Eiffel_Tower.jpg", description: "The Eiffel Tower is one of the world's most iconic structures, standing 330 meters tall in the heart of Paris. Built for the 1889 World's Fair, it was initially criticized but has since become a symbol of France." },
+                        { name: "Louvre Museum", image: "images/france/Louvre_Museum.webp", description: "The Louvre Museum is the largest art museum in the world, housing the famous Mona Lisa. Originally a royal palace, it has been open to the public since 1793 and hosts millions of visitors annually." },
+                        { name: "Palace of Versailles", image: "images/france/Palace of Versailles.avif", description: "The Palace of Versailles is a symbol of the opulence of French monarchy. It was the main residence of the kings of France from 1682 until the French Revolution." },
+                        { name: "Notre-Dame Cathedral", image: "images/france/Notre-Dame Cathedral.jpg", description: " A masterpiece of Gothic architecture, the Notre-Dame Cathedral was built between the 12th and 14th centuries. It features stunning flying buttresses, intricate sculptures, and beautiful stained-glass windows, including the famous Rose Window. The cathedral’s bell towers offer a view over the city. Though it was severely damaged by fire in 2019, restoration efforts are ongoing."},
+                        { name: "Arc de Triomphe", image: "images/france/Arc de Triomphe.jpg", description: "Commissioned by Napoleon after his victory at Austerlitz in 1805, the Arc de Triomphe honors those who fought and died during the French Revolutionary and Napoleonic Wars. It stands at the top of the Champs-Élysées avenue and is one of Paris's most iconic monuments. The arch is adorned with sculptures, and the Tomb of the Unknown Soldier lies beneath it. You can climb to the top for sweeping views of Paris." },
+                        { name: "Sacré-Cœur Basilica", image: "images/france/Sacré-Cœur Basilica.webp", description: "Located atop Montmartre Hill, the Basilica of the Sacred Heart (Sacré-Cœur) offers panoramic views of Paris. Built between 1875 and 1914, it is one of the city’s highest points. The interior features beautiful mosaics, including a massive golden mosaic of Christ. Montmartre itself is a bohemian neighborhood, once home to famous artists like Picasso and Van Gogh." },
+                        { name: "Champs-Élysées", image: "images/france/Champs-Élysées.jpg", description:"The Champs-Élysées is a grand avenue in Paris, known for its theaters, cafés, luxury shops, and the Arc de Triomphe at its western end. The avenue stretches from the Place de la Concorde to the Arc de Triomphe, and it’s especially beautiful at night when it's lit up. It’s one of the most famous streets in the world, often used for celebrations like the Bastille Day military parade." },
+                    ]
+                },
+                italy: {
+                    history: "Italy, with its Roman and Renaissance history, is renowned for art, culture, and a gastronomic tradition that is loved worldwide. The Roman Empire was one of the most powerful civilizations in history, and Italy remains a major center of art and culture.",
+                    specialty: "Italy is known for its pizza, pasta, rich art history, and architecture, including landmarks like the Colosseum and Leaning Tower of Pisa.",
+                    places: [
+                    { name: "Colosseum", image: "images/italy/colosseum.avif", description: "One of the most recognizable structures in the world, the Colosseum in Rome was once used for gladiatorial combat and public spectacles. This ancient amphitheater could hold up to 50,000 spectators and remains an enduring symbol of Roman engineering and architecture." },
+        { name: "Venice Canals", image: "images/italy/Venice_Canals.jpg", description: "The canals of Venice are the heart of the city, where boats and gondolas replace cars as the primary mode of transportation. Venice is a city built on a lagoon and is known for its romantic ambiance, historic architecture, and its annual Carnival." },
+        { name: "Leaning Tower of Pisa", image: "images/italy/Leaning_Tower_of_Pisa.jpg", description: "Famous for its unintended tilt, the Leaning Tower of Pisa is one of Italy’s most iconic landmarks. The tower, part of the cathedral complex in Pisa, stands as a remarkable example of medieval engineering and attracts millions of visitors each year." },
+        { name: "Pantheon", image: "images/italy/pantheon.jpg", description: "An architectural masterpiece, the Pantheon in Rome is one of the best-preserved monuments of Ancient Rome. Known for its massive dome and oculus, it is a testament to the ingenuity of Roman engineering." },
+        { name: "Vatican City", image: "images/italy/vatican_city.jpeg", description: "The smallest independent state in the world, Vatican City is home to St. Peter’s Basilica, the Sistine Chapel, and the Vatican Museums. It is a center of the Roman Catholic Church and an art lover’s paradise." },
+        { name: "Florence Cathedral", image: "images/italy/florence_cathedral.jpg", description: "Also known as the Duomo, the Florence Cathedral is a stunning example of Gothic architecture. The cathedral’s dome, designed by Filippo Brunelleschi, is one of the largest in the world." },
+        { name: "Cinque Terre", image: "images/italy/cinque_terre.avif", description: "Cinque Terre is a beautiful stretch of coastline along the Ligurian Sea, famous for its colorful villages perched on cliffs. It offers scenic hiking trails, crystal-clear waters, and picturesque views of the Mediterranean." },
+        { name: "Trevi Fountain", image: "images/italy/trevi_fountain.jpg", description: "One of the most famous fountains in the world, the Trevi Fountain in Rome is a masterpiece of Baroque art. Visitors toss coins into the fountain, ensuring their return to the Eternal City." },
+        { name: "Amalfi Coast", image: "images/italy/amalfi_coast.jpeg", description: "The Amalfi Coast is a stunning coastal region in southern Italy, known for its rugged cliffs, charming villages, and clear blue waters. It is a popular destination for those seeking both relaxation and adventure." },
+        { name: "Sistine Chapel", image: "images/italy/sistine_chapel.jpg", description: "Located within the Vatican Museums, the Sistine Chapel is famous for its ceiling painted by Michelangelo. The artwork, including The Creation of Adam, is considered one of the greatest masterpieces of Renaissance art." }
+                    ]
+                },
+                japan: {
+                    history: "Japan is a fascinating country that blends rich traditions with modern innovations. It is known for its centuries-old temples and shrines, as well as its cutting-edge technology and pop culture.",
+                    specialty: "Famous for sushi, Mount Fuji, and the traditional tea ceremony, Japan is a land of contrasts where history and technology come together.",
+                    places: [
+                    { name: "Mount Fuji", image: "images/japan/mount_fuji.jpg", description: "The tallest mountain in Japan, Mount Fuji is an iconic symbol of the country. It attracts climbers, nature lovers, and photographers who admire its symmetrical cone shape and breathtaking scenery." },
+        { name: "Kinkaku-ji (Golden Pavilion)", image: "images/japan/Kinkakuji.jpeg", description: "A stunning Zen Buddhist temple in Kyoto, Kinkaku-ji is covered in gold leaf, reflecting beautifully in the surrounding pond. It is one of Japan’s most famous and picturesque landmarks." },
+        { name: "Shibuya Crossing", image: "images/japan/ShibuyaCrossing.jpg", description: "A world-famous intersection in Tokyo, Shibuya Crossing is a symbol of Japan’s fast-paced urban life. Thousands of people cross at once, surrounded by neon lights and massive digital billboards." },
+        { name: "Fushimi Inari Shrine", image: "images/japan/fushimi_inari.jpg", description: "One of Kyoto’s most iconic sites, Fushimi Inari Shrine is famous for its thousands of vermilion torii gates that create a mesmerizing pathway through the forested hills." },
+        { name: "Hiroshima Peace Memorial Park", image: "images/japan/hiroshima.avif", description: "A poignant reminder of history, this park honors the victims of the atomic bombing and promotes a message of peace through its museum, memorials, and the iconic Atomic Bomb Dome." },
+        { name: "Arashiyama Bamboo Forest", image: "images/japan/arashiyama.jpg", description: "A breathtaking natural wonder in Kyoto, the Arashiyama Bamboo Forest offers a tranquil atmosphere with towering bamboo stalks creating a mesmerizing green tunnel." },
+        { name: "Osaka Castle", image: "images/japan/osaka_castle.webp", description: "One of Japan’s most famous castles, Osaka Castle played a crucial role in Japanese history. Its impressive architecture and surrounding park make it a must-visit site." },
+        { name: "Tokyo Tower", image: "images/japan/tokyo.webp", description: "Inspired by the Eiffel Tower, Tokyo Tower stands as a symbol of Japan’s post-war recovery. It offers panoramic views of the bustling cityscape below." },
+        { name: "Nara Park", image: "images/japan/nara_park.avif", description: "Home to hundreds of friendly, free-roaming deer, Nara Park is also the location of Todai-ji Temple, which houses the Great Buddha statue." },
+        { name: "Gion District", image: "images/japan/gion.jpeg", description: "Kyoto’s famous geisha district, Gion is known for its historic wooden teahouses, traditional performances, and glimpses of geisha and maiko in colorful kimonos." }
+                    ]
+                },
+                australia: {
+                    history: "Australia is known for its unique wildlife, beautiful landscapes, and the Great Barrier Reef. It's a country rich in Aboriginal history and offers both urban adventures and natural wonders.",
+                    specialty: "Australia is famous for its outdoor activities, including surfing, the Great Barrier Reef, and iconic landmarks like the Sydney Opera House and Uluru.",
+                    places: [
+                    { name: "Sydney Opera House", image: "images/australia/GettyImage.jpg", description: "A masterpiece of modern architecture, the Sydney Opera House is one of the most famous landmarks in the world. It hosts a variety of performances, from classical opera to contemporary theater, and offers stunning views of Sydney Harbour." },
+                            { name: "Great Barrier Reef", image: "images/australia/two.jpg", description: "The world’s largest coral reef system, the Great Barrier Reef is a UNESCO World Heritage site teeming with marine life. It’s a top destination for snorkeling and diving, offering vibrant coral formations and breathtaking underwater experiences." },
+                            { name: "Uluru", image: "images/australia/uluru.webp", description: "Also known as Ayers Rock, Uluru is a massive sandstone monolith in the heart of Australia’s Red Centre. Sacred to the Indigenous Anangu people, it is famous for its changing colors at sunrise and sunset." },
+                            { name: "Great Ocean Road", image: "images/australia/great_ocean_road.jpg", description: "One of the world’s most scenic coastal drives, the Great Ocean Road stretches along Australia’s southern coastline, featuring stunning ocean views, limestone cliffs, and the famous Twelve Apostles rock formations." },
+                            { name: "Bondi Beach", image: "images/australia/bondi_beach.jpg", description: "One of Australia’s most iconic beaches, Bondi Beach is a paradise for surfers, sunbathers, and coastal walkers. It offers golden sands, blue waters, and a lively atmosphere." },
+                            { name: "Kangaroo Island", image: "images/australia/kangaroo_island.jpg", description: "A wildlife haven, Kangaroo Island is home to kangaroos, koalas, sea lions, and breathtaking landscapes. It’s a perfect destination for nature lovers and adventure seekers." },
+                            { name: "Blue Mountains", image: "images/australia/blue_mountains.jpg", description: "A UNESCO World Heritage site, the Blue Mountains feature dramatic cliffs, lush forests, and the famous Three Sisters rock formation. Visitors can enjoy scenic hikes and stunning lookouts." },
+                            { name: "Daintree Rainforest", image: "images/australia/daintree_rainforest.jpeg", description: "One of the oldest rainforests in the world, the Daintree is home to rare wildlife and unique plant species. Visitors can explore its dense jungles, pristine rivers, and Aboriginal cultural sites." },
+                            { name: "Tasmania’s Wilderness", image: "images/australia/tasmania.webp", description: "A nature lover’s paradise, Tasmania offers rugged mountains, pristine lakes, and rich wildlife. It’s perfect for hiking, exploring national parks, and experiencing Australia’s wild side." },
+                            { name: "The Pinnacles", image: "images/australia/pinnacles.jpg", description: "Located in Western Australia’s Nambung National Park, the Pinnacles are mysterious limestone formations rising from the desert sands, creating an otherworldly landscape." }
+                    ]
+                },
+                usa: {
+                    history: "The United States is a diverse country known for its dynamic history, cultural influence, and technological advancements. From the founding fathers to the space race, it has been at the forefront of global change.",
+                    specialty: "The USA is famous for landmarks like the Statue of Liberty, the Grand Canyon, and Times Square. It's a cultural melting pot, offering something for everyone.",
+                    places: [
+                    { name: "Statue of Liberty", image: "images/us/Statue_of_Liberty.jpg", description: "A universal symbol of freedom and democracy, the Statue of Liberty welcomes visitors to New York Harbor. Gifted by France in 1886, it stands as a beacon of hope and opportunity for millions." },
+                    { name: "Grand Canyon", image: "images/us/grand_canyon.webp", description: "One of the world’s most awe-inspiring natural wonders, the Grand Canyon stretches for over 270 miles, offering breathtaking landscapes carved by the Colorado River over millions of years." },
+                    { name: "Times Square", image: "images/us/times.jpg", description: "A dazzling hub of entertainment, Times Square is known for its bright billboards, Broadway theaters, and lively atmosphere. It’s one of the busiest pedestrian areas in the world, especially on New Year’s Eve." },
+                    { name: "Yellowstone National Park", image: "images/us/yellowstone.jpg", description: "The first national park in the world, Yellowstone is famous for its geysers, hot springs, and diverse wildlife, including bison, bears, and wolves." },
+                    { name: "Golden Gate Bridge", image: "images/us/golden_gate.jpg", description: "An engineering marvel, the Golden Gate Bridge is a stunning suspension bridge in San Francisco, offering breathtaking views of the bay and the Pacific Ocean." },
+                    { name: "Mount Rushmore", image: "images/us/mount_rushmore.jpeg", description: "A monumental sculpture featuring the faces of four U.S. presidents, Mount Rushmore symbolizes the country’s history and democratic ideals." },
+                    { name: "Las Vegas Strip", image: "images/us/las_vegas.jpg", description: "The entertainment capital of the world, the Las Vegas Strip is lined with dazzling casinos, luxurious hotels, and world-class shows." },
+                    { name: "Niagara Falls", image: "images/us/niagara_falls.webp", description: "One of the most famous waterfalls in the world, Niagara Falls straddles the U.S.-Canada border, offering breathtaking views and thrilling boat rides." },
+                    { name: "Hollywood Walk of Fame", image: "images/us/hollywood.jpg", description: "A tribute to entertainment legends, the Hollywood Walk of Fame features more than 2,600 stars honoring actors, musicians, and directors." },
+                    { name: "Walt Disney World", image: "images/us/disney_world.jpg", description: "The most magical place on Earth, Walt Disney World in Florida is a dream destination for families, featuring thrilling rides, enchanting castles, and beloved Disney characters." }
+
+                    ]
+                },
+                egypt: {
+                    history: "Egypt is home to one of the oldest civilizations in the world, known for its ancient pyramids, the Sphinx, and its incredible archaeological sites.",
+                    specialty: "Famous for the Pyramids of Giza and the Sphinx, Egypt also offers a rich history of art, culture, and ancient monuments.",
+                    places: [
+                                    
+                    { name: "Pyramids of Giza", image: "images/egypt/pyramid.jpg", description: "One of the Seven Wonders of the Ancient World, the Pyramids of Giza were built as grand tombs for pharaohs over 4,500 years ago. These iconic structures continue to amaze visitors with their massive size, precise engineering, and the mysteries surrounding their construction." },
+                    { name: "Sphinx", image: "images/egypt/two2.jpg", description: "The Great Sphinx of Giza is an ancient limestone statue with the body of a lion and the head of a pharaoh, believed to represent King Khafre. It has stood for millennia as a symbol of mystery, guarding the pyramids with its imposing presence." },
+                    { name: "Karnak Temple", image: "images/egypt/three_.jpg", description: "The Karnak Temple complex in Luxor is one of the largest and most impressive religious sites in the world. It features towering columns, massive statues, and beautifully preserved hieroglyphs that tell stories of ancient Egyptian gods and kings." },
+                    { name: "Valley of the Kings", image: "images/egypt/four.jpg", description: "This ancient burial ground near Luxor contains over 60 tombs of Egypt’s greatest pharaohs, including Tutankhamun. The intricate wall carvings and vibrant paintings inside the tombs reveal fascinating details about Egyptian beliefs and the afterlife." },
+                    { name: "Abu Simbel Temples", image: "images/egypt/five.jpg", description: "Built by Pharaoh Ramesses II, these two massive rock-cut temples are famous for their colossal statues and intricate carvings. The temples were relocated in a remarkable engineering feat to save them from flooding caused by the Aswan High Dam." },
+                    { name: "Temple of Hatshepsut", image: "images/egypt/six.jpg", description: "This stunning temple, dedicated to Egypt’s most powerful female pharaoh, Hatshepsut, blends beautifully with the cliffs of Deir el-Bahari. Its grand terraces, statues, and hieroglyphic inscriptions narrate her remarkable reign." },
+                    { name: "Alexandria Library", image: "images/egypt/seven.jpg", description: "The modern Bibliotheca Alexandrina is a tribute to the legendary Library of Alexandria, one of the most important centers of learning in antiquity. It houses millions of books, research centers, and museums, making it a hub of culture and knowledge." },
+                    { name: "Siwa Oasis", image: "images/egypt/eight.jpg", description: "Located deep in the Western Desert, Siwa Oasis is famous for its lush palm groves, salt lakes, and the ancient Oracle Temple of Amun, which was once visited by Alexander the Great. It offers a peaceful retreat with a unique Berber culture and natural hot springs." },
+                    { name: "White Desert", image: "images/egypt/nine.jpg", description: "A surreal natural wonder, the White Desert is filled with unique chalk rock formations shaped by the wind over thousands of years. Its ghostly white landscape is a favorite destination for camping and stargazing in the Egyptian desert." },
+                    { name: "Nile River Cruise", image: "images/egypt/ten.jpg", description: "A cruise along the Nile is one of the best ways to explore Egypt’s ancient wonders. Sail between Luxor and Aswan, stopping at temples and ruins while enjoying breathtaking views of the riverbanks and stunning sunsets." }
+]
+
+                    
+                }
+            };
+
+            if (country && destinations[country]) {
+                let countryInfo = destinations[country];
+                let destinationContent = `<h2>Top Destinations in ${capitalizeFirstLetter(country)}:</h2>`;
+                destinationContent += `<p><strong>History:</strong> ${countryInfo.history}</p>`;
+                destinationContent += `<p><strong>Specialty:</strong> ${countryInfo.specialty}</p>`;
+                destinationContent += "<ul>";
+
+                countryInfo.places.forEach(place => {
+                    destinationContent += `
+                    <li>
+                        <h3>${place.name}</h3>
+                        <img src="${place.image}" class="destination-img" alt="${place.name}">
+                        <p>${place.description}</p>
+                    </li>`;
+                });
+
+                destinationContent += "</ul>";
+                destinationDiv.innerHTML = destinationContent;
+                destinationDiv.classList.add("show");
+                backButton.style.display = "block";  // Show the "Back" button
+                document.getElementById("countrySelect").style.display = "none";  // Hide the country dropdown
+                document.querySelector("button").style.display = "none";  // Hide the "Show Destinations" button
+            } else {
+                destinationDiv.innerHTML = "<p>Please select a country.</p>";
+                destinationDiv.classList.remove("show");
+            }
+        }
+
+        // Capitalize first letter for display
+        function capitalizeFirstLetter(string) {
+            return string.charAt(0).toUpperCase() + string.slice(1);
+        }
+
+        // Function to go back to the country selection
+        function goBack() {
+          var destinationDiv = document.getElementById("destinations");
+          var backButton = document.getElementById("backButton");
+
+          document.getElementById("countrySelect").style.display = "block";
+          document.querySelector("button").style.display = "block";
+          destinationDiv.innerHTML = "";
+          destinationDiv.classList.remove("show");
+          backButton.style.display = "none";
+        }
+    </script>
+
+  <a href="indexProject.html"><button>Home</button></a>
+  <footer>
+    <p>&copy;poojitha kanuri & ChatGPT 2025 Explore the World. All rights reserved.</p>
+   
+  </footer>
+</body>
+
+</html>

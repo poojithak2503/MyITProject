@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRAVEL & EXPLORE</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            color: #333;
+            line-height: 1.5;
+            padding: 0 20px;
+            background-color: #f8f9fa;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: #2c3e50;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 1.1rem;
+        }
+
+        nav a:hover {
+            color: #3498db;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-image: url("images/bg_2.jpg");
+            background-size: cover;
+            background-position: center;
+            height: 35vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 30px 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin: 0;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin: 20px 0;
+        }
+
+        /* Sections */
+        .section {
+            padding: 50px 20px;
+            margin-top: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .section p {
+            font-size: 1.2rem;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        /* Gallery */
+        .gallery-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .gallery {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .gallery img {
+            width: 280px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        /* Button Styles */
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s;
+            margin: 10px;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+            transform: scale(1.05);
+        }
+
+        button:focus {
+            outline: none;
+        }
+
+        a button {
+            text-decoration: none;
+        }
+
+        /* Styling for the buttons inside the footer */
+        footer .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        .profile-pic {
+    width: 220px; /* Slightly larger for better clarity */
+    height: 220px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid white;
+    position: relative;
+    top: -20px; /* Moves the image upwards */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+
+
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero p {
+                font-size: 1.3rem;
+            }
+
+            .section h2 {
+                font-size: 2rem;
+            }
+
+            .gallery img {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="indexProject.html">Home</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="about_us.html">about_us</a>
+        <a href="contact_me.html">Contact Me</a>
+    </nav>
+  
+    
+    <div class="hero">
+        <h1>Explore the World</h1>
+        <p>Discover amazing places and embark on unforgettable journeys.</p>
+        <img src="images/picture.jpg" alt="Poojitha Kanuri" class="profile-pic">
+    </div>
+
+    <section class="section bio">
+        <h2>About Me</h2>
+        <p>Hi! I'm Poojitha Kanuri, a travel enthusiast dedicated to helping others explore the world. My passion is discovering hidden gems, experiencing different cultures, and capturing breathtaking moments along the way.</p>
+    </section>
+
+    <section class="section gallery">
+        <div class="gallery-container">
+            <h2>Travel Gallery</h2>
+            <p>Take a glimpse at some of the stunning places I've explored:</p>
+        </div>
+        <div class="gallery" id="gallery1">
+            <img src="images/travel1.jpeg" alt="Beautiful Beach">
+            <img src="images/travel2.jpeg" alt="Snowy Mountains">
+            <img src="images/travel3.jpg" alt="City Skyline at Night">
+            <img src="images/travel4.jpeg" alt="Desert Landscape">
+            <img src="images/travel5.jpg" alt="Tropical Island">
+            <img src="images/travel5.webp" alt="Historical Monument">
+            <img src="images/travel7.jpg" alt="Lush Green Forest">
+            <img src="images/travel8.jpg" alt="Misty Mountains">
+            <img src="images/travel9.jpg" alt="Vibrant Market Street">
+        </div>
+    </section>
+
+    <section class="section cta">
+        <h2>Start Your Journey Today</h2>
+        <p>Contact me now to plan your dream vacation or get personalized travel tips!</p>
+       
+    </section>
+
+    <footer>
+        
+            <p>&copy; poojitha kanuri & ChatGPT,2025 Explore the World. All rights reserved.</p>
+           
+        <div class="contact-links" id="contact">
+            <a href="mailto:poojithakanuri03@gmail.com"><button>Email</button></a>
+            <a href="tel:+16034386680"><button>Call</button></a>
+            <a href="https://www.linkedin.com/in/poojitha-kanuri" target="_blank"><button>LinkedIn</button></a>
+            <a href="https://twitter.com/PoojithaKanuri" target="_blank"><button>Twitter</button></a>
+            <a href="https://instagram.com/poojitha.k_2503" target="_blank"><button>Instagram</button></a>
+        </div>
+    </footer>
+</body>
+</html>
